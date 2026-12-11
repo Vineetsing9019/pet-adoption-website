@@ -13,7 +13,7 @@ export default function Login() {
     event.preventDefault();
     const users = getList('users');
     // No backend: check the email and password in the users list
-    const user = users.find(u => u.email === email.trim().toLowerCase() && u.password === password);
+    const user = users.find(u => u.email === email.trim().toLowerCase() && u.password === password.trim());
     if (user) {
       localStorage.setItem('userId', user.id);
       localStorage.setItem('username', user.name);
